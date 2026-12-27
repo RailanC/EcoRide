@@ -1,0 +1,20 @@
+MLD - EcoRide
+Clé primaire : _souligné_. Clé étrangère : # (table référencée).
+
+app_configurations (_id_)
+
+bookings (_id_, confirmation, credits_used, status, outcome_status, responded_at, payout_applied, driver_credit_amount, #user_id → users, #trip_id → trips)
+
+brands (_id_, label)
+
+reviews (_id_, comment, rating, status, moderated_at, moderation_note, #user_id → users, #trip_id → trips, #author_id → users, #moderated_by_id → users)
+
+settings (_id_, property, value, #app_configuration_id → app_configurations)
+
+trip_issues (_id_, comment, status, resolution_note, resolved_at, created_at, #trip_id → trips, #booking_id → bookings, #participant_id → users, #driver_id → users, #resolved_by_id → users)
+
+trips (_id_, departure_date, departure_time, departure_location, arrival_date, arrival_time, arrival_location, available_seats, price_per_person, status, #driver_id → users, #vehicle_id → vehicles)
+
+users (_id_, last_name, first_name, email, password, phone, address, birth_date, photo, username, roles, is_verified, credit_balance, type)
+
+vehicles (_id_, model, registration_number, energy_type, color, first_registration_date, places, preferences, #owner_id → users, #brand_id → brands)
