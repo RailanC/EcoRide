@@ -15,9 +15,14 @@
                 Modifiez les informations, les rôles ou supprimez des comptes utilisateurs.
             </p>
         </div>
-        <a href="{{ path('app_dashboard') }}" class="btn btn-outline-light text-decoration-none">
-            Retour au dashboard
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ path('app_dashboard_admin_journal') }}" class="btn btn-outline-light text-decoration-none">
+                <i class="bi bi-journal-text me-2"></i>Journal d'activité
+            </a>
+            <a href="{{ path('app_dashboard') }}" class="btn btn-outline-light text-decoration-none">
+                Retour au dashboard
+            </a>
+        </div>
     </div>
 
     {% for type, messages in app.flashes %}

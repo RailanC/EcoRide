@@ -15,6 +15,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Service\ActivityLogger;
 
 final class DashboardAdminController extends AbstractController
 {
@@ -126,5 +127,13 @@ final class DashboardAdminController extends AbstractController
         $entityManager->remove($user);
         $entityManager->flush();
         return $this->redirectToRoute('app_dashboard_admin');
+    }
+
+    #[Route('/dashboard/admin/journal', name: 'app_dashboard_admin_journal')]
+    public function journal(ActivityLogger $activityLogger): Response
+    {
+        return $this->render('dashboard_admin/journal.html.twig', [
+            'logs' => $activityLogger->latest(),
+        ]);
     }
 }

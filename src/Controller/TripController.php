@@ -22,6 +22,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ActivityLogger;
 
 final class TripController extends AbstractController
 {
@@ -336,6 +337,7 @@ final class TripController extends AbstractController
         Trip $trip,
         BookingRepository $bookingRepository,
         TripParticipationService $tripParticipationService,
+        ActivityLogger $activityLogger,
     ): Response {
         $currentUser = $this->getUser();
 
@@ -401,6 +403,8 @@ final class TripController extends AbstractController
             return $this->redirectToRoute('app_trip_show', ['id' => $trip->getId()]);
         }
 
+        $activityLogger->log('booking.created', $currentUser->getId(), ['tripId' => $trip->getId()]);
+
         $this->addFlash('success', 'Votre participation a ete confirmee.');
 
         return $this->redirectToRoute('app_trip_show', ['id' => $trip->getId()]);
@@ -458,6 +462,7 @@ final class TripController extends AbstractController
         Booking $booking,
         BookingCancellationLinkSigner $bookingCancellationLinkSigner,
         TripParticipationService $tripParticipationService,
+        ActivityLogger $activityLogger,
     ): Response {
         $trip = $booking->getTrip();
 
