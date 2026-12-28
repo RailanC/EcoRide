@@ -42,12 +42,13 @@ Application web de covoiturage développée avec Symfony : publication et réser
 
 ## Installation locale
 
-Prérequis : PHP 8.4+, Composer, Symfony CLI et Docker.
+Prérequis : PHP 8.4+, Composer, Symfony CLI, Docker et Node.js/npm.
 
 ```bash
 git clone https://github.com/RailanC/EcoRide.git
 cd EcoRide
 composer install
+npm install
 docker compose up -d
 ```
 
