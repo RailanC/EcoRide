@@ -143,10 +143,14 @@ function initTripMap(root) {
         scrollWheelZoom: false,
     }).setView([46.603354, 1.888334], 6);
 
-    window.L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    const CARTO_API_KEY = 'cb1_5wxk_1_edf80d143fd60114c5717bb7';
+
+    L.tileLayer(
+    `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
     {
-        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 20
     }
     ).addTo(map);
 
