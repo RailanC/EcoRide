@@ -8,8 +8,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 final class TripRouteEstimator
 {
-    private const GEOCODING_ENDPOINT = 'https://api.openrouteservice.org/geocode/search';
-    private const DIRECTIONS_ENDPOINT = 'https://api.openrouteservice.org/v2/directions/driving-car/geojson';
+    private const GEOCODING_ENDPOINT = 'https://api.heigit.org/pelias/v1/search';
+private const DIRECTIONS_ENDPOINT = 'https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,
