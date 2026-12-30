@@ -145,14 +145,10 @@ function initTripMap(root) {
 
     const CARTO_API_KEY = 'cb1_5wxk_1_edf80d143fd60114c5717bb7';
 
-    L.tileLayer(
-    `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
-    {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 20
-    }
-    ).addTo(map);
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
+    }).addTo(map);
 
     let routeLayer = null;
     let startMarker = null;
